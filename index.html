@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airway Clinic — react-bits sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--lime:#c8f542;--ink:#f4f4f0;--mut:#8a8a93}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+.mono{font-family:'Space Mono',monospace}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+/* animated aurora background */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:520px;height:520px;background:#1c5a58;top:-120px;left:-80px}
+.aurora span:nth-child(2){width:460px;height:460px;background:#3a2f6b;bottom:-140px;right:-60px;animation-delay:-6s}
+.aurora span:nth-child(3){width:300px;height:300px;background:#c8f542;top:40%;left:55%;opacity:.12;animation-delay:-12s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo b{width:30px;height:30px;background:var(--lime);color:#0a0a0f;border-radius:8px;display:grid;place-items:center;font-weight:700}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+nav a{color:inherit;text-decoration:none}nav .links a:hover{color:var(--lime)}
+.cta{background:var(--lime);color:#0a0a0f;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.hero{padding:90px 0 70px}
+.tag{font-size:12px;letter-spacing:.3em;color:var(--lime);text-transform:uppercase;margin-bottom:26px}
+h1{font-size:clamp(44px,8vw,92px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+h1 .word{display:inline-block;opacity:0;transform:translateY(30px) rotate(3deg);animation:split .7s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .accent{color:var(--lime)}
+@keyframes split{to{opacity:1;transform:none}}
+.sub{margin-top:28px;color:var(--mut);font-size:18px;max-width:520px;line-height:1.6}
+.hero .row{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap}
+.ghost{border:1px solid #2a2a33;color:var(--ink);padding:11px 22px;border-radius:999px;text-decoration:none;font-size:14px}
+.ghost:hover{border-color:var(--lime)}
+/* marquee */
+.marquee{border-top:1px solid #1c1c24;border-bottom:1px solid #1c1c24;padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:scroll 22s linear infinite}
+.marquee span{margin:0 26px;color:var(--mut);font-size:15px}.marquee .dot{color:var(--lime)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+.label{font-size:12px;letter-spacing:.3em;color:var(--lime);text-transform:uppercase;margin-bottom:18px}
+h2{font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:-.01em;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+/* spotlight cards */
+.card{position:relative;background:#111118;border:1px solid #1e1e28;border-radius:18px;padding:30px;overflow:hidden;transition:border-color .3s}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(200,245,66,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}.card:hover{border-color:#33333f}
+.card .num{font-family:'Space Mono';color:var(--lime);font-size:14px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:10px}.card p{color:var(--mut);font-size:14px;line-height:1.6}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.person{background:#111118;border:1px solid #1e1e28;border-radius:18px;padding:30px;display:flex;gap:18px}
+.person .av{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#1c5a58,#c8f542);display:grid;place-items:center;font-weight:700;color:#0a0a0f;flex-shrink:0}
+.person h3{font-size:19px}.person .role{color:var(--lime);font-size:13px;margin:4px 0 8px}.person p{color:var(--mut);font-size:13px;line-height:1.5}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:720px}
+.tier{border:1px solid #1e1e28;border-radius:18px;padding:34px;background:#111118}
+.tier.hot{background:var(--lime);color:#0a0a0f;border-color:var(--lime)}
+.tier .t{font-size:14px;color:var(--mut);margin-bottom:10px}.tier.hot .t{color:#0a0a0f99}
+.tier .amt{font-size:46px;font-weight:700}.tier .amt small{font-size:18px;font-weight:400}
+.tier p{margin-top:14px;font-size:14px;color:var(--mut);line-height:1.5}.tier.hot p{color:#0a0a0fbb}
+.final{text-align:center;padding:100px 0}
+.final h2{margin-bottom:20px}.final p{color:var(--mut);max-width:440px;margin:0 auto 34px}
+footer{border-top:1px solid #1c1c24;padding:34px 0;text-align:center;color:var(--mut);font-size:13px}
+footer .lime{color:var(--lime)}
+@media(max-width:640px){nav .links{display:none}}
+</style>
+</head>
+<body>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="wrap">
+<nav>
+  <div class="logo"><b>A</b> Airway Clinic</div>
+  <div class="links"><a href="#care">Care</a><a href="#team">Team</a><a href="#pricing">Pricing</a></div>
+  <a class="cta" href="#contact">Book consult</a>
+</nav>
+<div class="hero">
+  <div class="tag mono">Airway dentistry / Sweden</div>
+  <h1 id="headline"></h1>
+  <p class="sub">We treat the root cause of poor breathing, sleep and facial development — not just the symptoms. For children and adults.</p>
+  <div class="row"><a class="cta" href="#contact">Start assessment</a><a class="ghost" href="#care">Explore care →</a></div>
+</div>
+</div>
+<div class="marquee"><div class="track mono" id="mq"></div></div>
+<div class="wrap">
+<section id="care">
+  <div class="label mono">01 / Care</div><h2>Six disciplines, one airway.</h2>
+  <div class="grid" id="cards"></div>
+</section>
+<section id="team">
+  <div class="label mono">02 / Team</div><h2>Your clinicians.</h2>
+  <div class="team">
+    <div class="person"><div class="av">SH</div><div><h3>Dr. Sia Hakimmaani</h3><div class="role mono">Lead Clinician</div><p>Airway-focused dentist leading every plan with a whole-body view of health.</p></div></div>
+    <div class="person"><div class="av">JG</div><div><h3>Jessica Gorlee</h3><div class="role mono">OMFT Therapist</div><p>Orofacial myofunctional therapist guiding lasting muscle retraining.</p></div></div>
+  </div>
+</section>
+<section id="pricing">
+  <div class="label mono">03 / Pricing</div><h2>Myofunctional programmes.</h2>
+  <div class="price">
+    <div class="tier"><div class="t mono">Child programme</div><div class="amt">25,000 <small>SEK</small></div><p>Guided therapy for growing patients, with parent support.</p></div>
+    <div class="tier hot"><div class="t mono">Adult programme</div><div class="amt">35,000 <small>SEK</small></div><p>Comprehensive retraining for lasting breathing and sleep gains.</p></div>
+  </div>
+</section>
+<section class="final" id="contact">
+  <div class="label mono">04 / Begin</div><h2>Breathe easier.</h2>
+  <p>Start with a consultation. We'll assess your airway and map a personalised plan.</p>
+  <a class="cta" href="https://airwayclinic.se">Book at airwayclinic.se</a>
+</section>
+</div>
+<footer>Airway Clinic · <span class="lime">airwayclinic.se</span> · Design sample by Cloud Hak · react-bits</footer>
+<script>
+// react-bits style SplitText animated headline
+const words=[["Breathing",0],["well",0],["starts",0],["here.",1]];
+const h=document.getElementById('headline');
+words.forEach(([w,acc],i)=>{const s=document.createElement('span');s.className='word'+(acc?' accent':'');s.textContent=w+' ';s.style.animationDelay=(i*0.12)+'s';h.appendChild(s);});
+// marquee
+const items=['Growth Guidance','Myofunctional Therapy','Airway & Sleep','ALF','JFO','TMJ'];
+const seq=items.map(t=>`<span>${t}</span><span class="dot">✦</span>`).join('');
+document.getElementById('mq').innerHTML=seq+seq;
+// spotlight cards
+const care=[['Growth Guidance','Early intervention to guide jaw and facial development in children.'],['Myofunctional Therapy','Retraining breathing, tongue posture and swallow patterns.'],['Airway & Sleep','Optimising breathing and sleep quality for all ages.'],['ALF Therapy','Advanced lightwire functionals for gentle cranial alignment.'],['JFO','Jaw function orthopedics to restore balanced movement.'],['TMJ Care','Relief for jaw joint tension, clicking and pain.']];
+const g=document.getElementById('cards');
+care.forEach(([t,d],i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="num">0${i+1}</div><h3>${t}</h3><p>${d}</p>`;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});g.appendChild(c);});
+</script>
+</body>
+</html>
